@@ -19,10 +19,7 @@ Interface to a key value pair.
 Interface to  a section that contains the iIniItems
 ### * iIniFileReader
 Interface to  a ini file reader 
-### * iChainedIniItem
-Interface to chaining iniIItems
-### * iChainedIniSection
-Interface to chaining sectons
+
 
 ## iniFileReader
 Contains one implementation of a reader
@@ -32,10 +29,6 @@ Implementation of a iniItem element as key value pair as a string.
 Implementation of a iniSection that contains iIniItems
 ### * iniFileReader
 Basic file reader thet can read a file in and store theyer content.
-### * chainedIniItem
-Simply class containig only a pointer to an iIniItem and a pointer to the next element. next == nullptr indicates the end of the chain. 
-### * chainedIniSection
-Simply class containig only a pointer to an iIniSection and a pointer to the next element. next == nullptr indicates the end of the chain.
 
 ## niFileReader
 Contains the main function
@@ -46,7 +39,6 @@ Contains the main function
 * Lines beginnning with ';' are comments and are skipped.
 * extra characters after a section name are not allowed.
 * Sections with the same name are merged
-* Section Key and Value can be null. Empty names and null values handled as the same.
 * Keys in a section are not unique. find() find the first one.
 * For the solution we doesn't need to check the type of the values. Therfor only strings are supported.
-* Key and Section order is the same as in the inififile. Changing the order will dected as a change. Using std::sets insted of the chained.. class can solve this.
+* Sections and Keys are sorted.
